@@ -32,11 +32,23 @@ limits    ◄── governor (never quote past a limit) ◄───────
 | `risk.py` | limit governor (with same-interval reservation), base-netting hedger, trim-to-limit |
 | `tournament.py` | seeded leaderboards, paired ablations, impact sweep |
 
+## Install
+
+Requires Python 3.10+ and NumPy (matplotlib only for the report script).
+
+```bash
+git clone https://github.com/Jashnoor-gill/rfq-market-maker.git
+cd rfq-market-maker
+python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scriptsctivate
+pip install -e ".[dev]"
+python -m rfqmm demo
+```
+
 ## Quickstart
 
 ```bash
 pip install -e ".[dev]"
-pytest                                   # 24 tests
+pytest                                   # full test suite
 python -m rfqmm demo                     # 3-session leaderboard in seconds
 python -m rfqmm ablation --seeds 30      # reproduce docs/RESULTS.md
 python scripts/make_report.py            # rebuild tables and figures from results/*.csv
@@ -74,3 +86,7 @@ commit count: Jashnoor-gill (131), Aditya-mittal21 (115), wrathrager (110), Divy
 mohakkk18-cpu (84), Pranay-1624 (68), DarkMatterCompiler (44), abinvkod (19), DhmalTPS (9). This framework
 (`src/rfqmm`, `tests/`, `scripts/`, `docs/`) was written afterwards by Jashnoor-gill. The team's competition code
 is kept in a private repository. All results here are from a synthetic market, not competition scores.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
