@@ -1,0 +1,22 @@
+{
+  "organiser_python_minor": "3.12",
+  "local_compatible_python": ">=3.12",
+  "packages": {
+    "numpy": "2.3.5",
+    "websockets": "16.0"
+  },
+  "submission": "One Python file exporting a Dealer class with quote(orders, market, portfolio) and hedge(market, portfolio); see PARTICIPANTS.md",
+  "allowed_imports": "Python standard library, numpy, rfq.sdk",
+  "callbacks": "Synchronous, bounded by the runner timeout; quote() on new intervals and price updates, hedge() on price updates and once after each match's fills",
+  "default_callback_timeout_seconds": 1.0,
+  "maximum_actions_per_callback": 200,
+  "maximum_actions_per_dealer_per_second": 500,
+  "networking": "Handled by organiser runner; strategies need no socket code",
+  "note": "Allowed imports are a competition rule, not a local security sandbox",
+  "default_price_ticks_per_interval": 10,
+  "default_max_trade_lag_versions": 2,
+  "default_final_hedge_seconds": 2.0,
+  "maximum_items_per_batch": 1000,
+  "maximum_message_bytes": 4000000,
+  "startup_timeout_seconds": 10.0
+}

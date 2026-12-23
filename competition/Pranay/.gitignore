@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+# The original R5 released historical data must remain local
+r5/*.csv
+# Synthetic and backtest outputs must stay local
+R5_SYNTHETIC_OUTPUT/
+R5_RESULTS/
+R5_1000*/
+R5_PLAN_ONLY/
+R5_SCHEDULE_ONLY/
+MY_RESULTS/
+MY_GAN_TEST/
+session_*/
+*_session_cache/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.env
+*.log

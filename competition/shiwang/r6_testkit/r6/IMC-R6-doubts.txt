@@ -1,0 +1,33 @@
+﻿1. When multiple bots try to trade on the exchange, in what order will the trades get filled or will some of them get filled at the same time and price moves according to the cumulative effect of orders?
+Fill order when several bots trade on the exchange
+- First come, first served. The exchange runs one event loop and processes one message at a time, completely, in the order messages arrive. Two bots' trades are never filled together at one shared price.
+- Impact builds up. Each trade starts from the price that all earlier trades left behind. If bot A buys 20 lots and then bot B buys 20, B pays e^(±i/k) on top of A's leftover impact (after whatever has decayed) and pushes the price further. The impact cap still applies to the total.
+- Batches from one bot. A bot sending several orders in one trades message has them filled in list order, one after another. All dealers then get a single price update for the whole message.
+- Splitting doesn't help. Two orders of 10 lots sent at the same moment cost exactly the same as one order of 20.
+
+   2. The 10 Breach limit is for the max limit breaches or any kind of breach all together?
+Only max limit breach
+
+   3. What is the significance of a “price event”? How is it simulated and modelled?
+A price event is a permanent jump in an independent product's fair price. Formula products built on that product move with their formulas.
+- Published from the start of the session: the product, a window [first_interval, last_interval] and the expected size mean_abs_pct.
+- Hidden until it happens: each is drawn from the session's own random stream.
+- When: an interval chosen uniformly within the window.
+- Direction: up or down, 50/50.
+- Size: |x| is lognormal around mean_abs_pct, as m·e^(0.5z − 0.125).
+- Effect: the fair price is multiplied by (1 + x/100) at the start of that interval, before that interval's RFQs are generated. It never reverts, and settlement includes it.
+
+      4. Will the number of intervals in the data given stay 300 or be increased to 400 ?
+Its 400
+
+      5. Will the informed customer change in testing from the ones in given data ?
+The customer behaviour remains same in given data and test data.
+
+      6. Will the bot get to know both the exchange and fair price or just one of them?
+Just the exchange price
+
+      7. How will the half life for a particular change in price be generated, will it follow a specific distribution with the avg as given to us?
+How each impact's half-life is generated
+There are two levels of randomness:
+- Per product (published). When the product universe is built, each product's mean half-life impact_half_life is drawn log-uniformly between 5 and 30 seconds (rfq/rounds.py:312). Bots see it in market["products"][p]["impact_half_life"].
+- Per trade (hidden spread). Each exchange trade gets its own half-life d

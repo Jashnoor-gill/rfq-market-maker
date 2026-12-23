@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.DS_Store
+runs/
+data_100_eval/
+negiFolder/data/
+negiFolder/data_100_eval/
+rivals/
+
+# Benchmark and tournament results
+fastResults/
+
+# Dataset folders and CSVs (keep .md and .zip)
+negiFolder/dataset/sets/
+negiFolder/dataset/r4_synth_v0_5_3/
+negiFolder/dataset/**/*.csv
+pranayDataset/
+pranayDataset/
+*.zip
+*.csv

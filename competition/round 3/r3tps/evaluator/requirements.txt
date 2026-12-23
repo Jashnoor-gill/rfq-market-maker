@@ -1,0 +1,5 @@
+# Evaluator dependencies (Python >= 3.11). The competition's import rule (stdlib, numpy, rfq.sdk) applies to bot
+# files only, and the evaluator checks it per bot. numpy is pinned to the competition version because bots run on it.
+numpy==2.3.5
+matplotlib>=3.8.4
+scipy>=1.13

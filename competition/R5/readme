@@ -1,0 +1,37 @@
+# Round 5
+
+Record key: `R5-BOT-VERSIONS-BASELINE-CAPACITY`
+
+## Current bot versions
+
+- **Baseline / current:** [`myteam_round5.py`](myteam_round5.py). This is restored to the unchanged B2H_adaptive bot. Keep this as the default submission for now.
+- **Capacity experiment:** [`myteam_round5_capacity_experiment.py`](myteam_round5_capacity_experiment.py). Adds marginal inventory-risk pricing, whole-batch RFQ capacity reservations, and a hedge-target headroom band sized for the largest historical RFQ (10 units). It is experimental and does not replace the baseline.
+- **Unified pair sleeve:** [`pairs_sidecar.py`](pairs_sidecar.py) runs all five selected pairs with independent state, locked at 5× size, `entry_z=1.25`, and `exit_z=0.5`.
+- **Integrated MY bots:** [`myteam_pair_overlays/`](myteam_pair_overlays/) contains single-file versions of `myteam_bot1`, `myteam_bot2`, `myteam_bot3`, `myteam_round5`, and `myteam_round5_capacity_experiment`, each with the unified pair sleeve inside its `Dealer` process/account. The pair sleeve owns its ten products: customer quotes are declined and primary hedge orders on those products are filtered. The originals remain unchanged. Use a clean portfolio at startup. Generate the files with `python info/build_pair_overlays.py` and replay all five against the other R5 bots with `python info/run_pair_bot_tournament.py`.
+
+### Integrated pair overlay replay
+
+Each integrated bot replayed 30 intervals from row 1000 at 2 seconds per interval, seed 42, against all 34 other standalone R5 Dealer files. Each run completed with all opponents connected and zero or one skipped focal price update. The original bot ran in the same field for a direct PnL comparison.
+
+| Integrated bot | Net PnL | Original PnL | Change | Pair sleeve PnL | Rank | Customer fills | Exchange trades | Fees | Penalties |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| myteam_bot1 | +136,827.04 | +120,169.63 | +16,657.40 | +239.72 | 14/35 | 4 | 9,294 | 6,967.78 | 0 |
+| myteam_bot2 | +129,908.59 | +123,816.34 | +6,092.25 | +268.64 | 14/35 | 4 | 9,588 | 7,111.26 | 0 |
+| myteam_bot3 | +136,132.04 | +124,121.28 | +12,010.76 | +253.48 | 14/35 | 2 | 9,493 | 7,050.74 | 0 |
+| myteam_round5 | +138,953.29 | +121,970.91 | +16,982.38 | +274.77 | 14/35 | 5 | 9,280 | 6,951.02 | 0 |
+| capacity experiment | +42,567.11 | +35,854.76 | +6,712.35 | +250.00 | 22/35 | 3 | 8,522 | 4,892.54 | 0 |
+
+The pair sleeve itself contributed about +239.72 to +274.77 realized PnL across the five integrations. The larger total-PnL differences versus the original bots also reflect different customer-fill allocations in the shared 35-bot field, so they cannot be attributed solely to the pair sleeve. Treat these as screening results from one short, fixed-seed replay, not evidence of durable uplift. Detailed outputs are in `R5/myteam_pair_tournament/summary.csv` and the per-run folders.
+
+## Comparison and validation
+
+Same local R5 replay conditions: seed 42, 30 intervals, 0.5-second intervals, no opponents.
+
+| Version | PnL | Customer fills | Limit penalties | Rejected / late actions |
+| --- | ---: | ---: | ---: | ---: |
+| Baseline | +177,945.27 | 2,958 | 0 | 0 / 0 |
+| Capacity experiment | +27,898.21 | 2,211 | 0 | 0 / 0 |
+
+The experiment passed preflight and a 300-interval worst-case replay that assumed every quoted RFQ filled: 28,695 of 30,000 RFQs were quoted, no transient position exceeded its interval limit, and hedging restored at least 10 units of room in either direction. Preflight also passed for the baseline. It reported 100 warnings about the existing aggressive, below-market quote choices.
+
+The safety checks worked in these runs, but the experiment's PnL was much lower. Keep the baseline as the current version; tune and compare the experiment again before considering it for submission. The 30-interval score is an in-sample accelerated replay, not a full-session or tournament result.

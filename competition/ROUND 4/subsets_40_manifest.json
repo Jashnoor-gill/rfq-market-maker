@@ -1,0 +1,69 @@
+{
+  "total_bots": 40,
+  "subset_1": {
+    "folder": "repo/ROUND 4/subset_1",
+    "total_count": 20,
+    "distribution": {
+      "Negi": 6,
+      "Jashnoor": 4,
+      "RL": 2,
+      "ABN": 3,
+      "Benchmarks": 5
+    },
+    "bots": [
+      {"file": "negiLossTaker.py", "author": "Negi", "archetype": "Aggressive Volume Hunter"},
+      {"file": "negiHybrid.py", "author": "Negi", "archetype": "Dynamic Balanced Hybrid"},
+      {"file": "negiBasicTw.py", "author": "Negi", "archetype": "Selective Informed Screening"},
+      {"file": "negiNotionTaker.py", "author": "Negi", "archetype": "Notional Aggressive Taker"},
+      {"file": "negiRivalMidVol.py", "author": "Negi", "archetype": "Mid-Vol Inventory Recycler"},
+      {"file": "negiPnLBasic.py", "author": "Negi", "archetype": "Pure PnL Margin Optimizer"},
+      {"file": "JSv5.py", "author": "Jashnoor", "archetype": "Hyper-Aggressive Volume Provider"},
+      {"file": "JSv8_pnl.py", "author": "Jashnoor", "archetype": "Ultra-Passive Gap Arb"},
+      {"file": "JSv9.py", "author": "Jashnoor", "archetype": "Dynamic Inventory Hybrid"},
+      {"file": "JSv12_pnl.py", "author": "Jashnoor", "archetype": "Ultra-Passive Gap Arb"},
+      {"file": "dqn_lo_w1.py", "author": "RL", "archetype": "Limit Order Q-Learner"},
+      {"file": "shiwang_r4.py", "author": "RL", "archetype": "Value Function Network"},
+      {"file": "v1_abn_r4_subbn.py", "author": "ABN", "archetype": "Formula MM V1"},
+      {"file": "v2_abn_r4_subbn.py", "author": "ABN", "archetype": "Formula MM V2"},
+      {"file": "v3_abn_r4_subbn.py", "author": "ABN", "archetype": "Formula MM V3"},
+      {"file": "r4m1_round4_volume.py", "author": "Benchmark", "archetype": "Volume Market Anchor"},
+      {"file": "r4m1_round4.py", "author": "Benchmark", "archetype": "Base Benchmark Anchor"},
+      {"file": "bot1_volume_chaser.py", "author": "Benchmark", "archetype": "Volume Chaser"},
+      {"file": "bot4_customer_informedness.py", "author": "Benchmark", "archetype": "Informedness Filter"},
+      {"file": "bot5.py", "author": "Benchmark", "archetype": "Ultra-Passive Sniper"}
+    ]
+  },
+  "subset_2": {
+    "folder": "repo/ROUND 4/subset_2",
+    "total_count": 20,
+    "distribution": {
+      "Negi": 5,
+      "Jashnoor": 5,
+      "RL": 2,
+      "ABN": 2,
+      "Benchmarks": 6
+    },
+    "bots": [
+      {"file": "negiStatArbTaker.py", "author": "Negi", "archetype": "Aggressive Stat Arb Taker"},
+      {"file": "negiBasicd4.py", "author": "Negi", "archetype": "Delta-4 Inventory Recycler"},
+      {"file": "negiTitForTat.py", "author": "Negi", "archetype": "Adaptive Game-Theoretic TFT"},
+      {"file": "negiRivalTerminal.py", "author": "Negi", "archetype": "Terminal Settlement Defender"},
+      {"file": "negiRivalTwMid.py", "author": "Negi", "archetype": "TWAP Mid Scalper"},
+      {"file": "JSv4.py", "author": "Jashnoor", "archetype": "Active-Aggressive Volume Provider"},
+      {"file": "JSv6_pnl.py", "author": "Jashnoor", "archetype": "Ultra-Passive Gap Arb"},
+      {"file": "JSv7.py", "author": "Jashnoor", "archetype": "High-Turnover Volume Chaser"},
+      {"file": "JSv10_pnl.py", "author": "Jashnoor", "archetype": "Passive Gap Harvester"},
+      {"file": "JSv11.py", "author": "Jashnoor", "archetype": "Dynamic Balanced Hybrid"},
+      {"file": "dqn_lo.py", "author": "RL", "archetype": "Deep Q-Network"},
+      {"file": "n2h_v2.py", "author": "RL", "archetype": "Neural Hybrid Inventory Controller"},
+      {"file": "v4_abn_r4_subbn.py", "author": "ABN", "archetype": "Formula MM V4"},
+      {"file": "v5_abn_r4_subbn.py", "author": "ABN", "archetype": "Formula MM V5"},
+      {"file": "r4a1.py", "author": "Benchmark", "archetype": "High-Speed Subsidy Anchor"},
+      {"file": "r4a2.py", "author": "Benchmark", "archetype": "High-Speed Subsidy Anchor"},
+      {"file": "r4m1_round4_pnl.py", "author": "Benchmark", "archetype": "PnL Protection Anchor"},
+      {"file": "bot2_dynamic_heuristic.py", "author": "Benchmark", "archetype": "Dynamic Inventory Heuristic"},
+      {"file": "bot3_adaptive_tit_for_tat.py", "author": "Benchmark", "archetype": "Adaptive TFT Heuristic"},
+      {"file": "tps_k_nh.py", "author": "Benchmark", "archetype": "Passive Quoter"}
+    ]
+  }
+}

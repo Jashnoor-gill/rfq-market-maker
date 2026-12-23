@@ -79,14 +79,16 @@ adverse selection is real (it *costs* ~360 when there is none and gains ~970 at 
 The write-up, including an honest list of what the first version got wrong, is in
 [docs/WRITEUP.md](docs/WRITEUP.md).
 
-## Credits
+## Credits and competition archive
 
 The approach comes from the team's competition work (about 670 commits, 26 Oct to 20 Dec 2026). Team members by
 commit count: Jashnoor-gill (131), Aditya-mittal21 (115), wrathrager (110), Divyansh-tech-new (93),
 mohakkk18-cpu (84), Pranay-1624 (68), DarkMatterCompiler (44), abinvkod (19), DhmalTPS (9). This framework
-(`src/rfqmm`, `tests/`, `scripts/`, `docs/`) was written afterwards by Jashnoor-gill. The team's competition code
-is kept in a private repository. All results here are from a synthetic market, not competition scores.
+(`src/rfqmm`, `tests/`, `scripts/`, `docs/`) was written afterwards by Jashnoor-gill. All results here are from a
+synthetic market, not competition scores.
+
+[`competition/`](competition/NOTICE.md) holds the team's rounds 3-9 bots and analysis notes plus the problem material
+the organiser supplied, as a file snapshot without git history. See its NOTICE for licence and attribution.
 
 ## Licence
-
 MIT, see [LICENSE](LICENSE).
